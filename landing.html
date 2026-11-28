@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل المدارس الخاصة بالقاهرة</title>
+<style>
+*{box-sizing:border-box;font-family:Tahoma,Arial}
+body{margin:0;background:#f0f4f8;min-height:100vh}
+.top{background:linear-gradient(135deg,#0d6efd,#198754);color:#fff;padding:35px 20px 55px;text-align:center}
+.top h1{margin:0;font-size:32px}
+.top p{opacity:.9;margin:8px 0 0;font-size:16px}
+.wrap{max-width:700px;margin:-30px auto 20px;padding:0 15px}
+.card{background:#fff;border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:0 8px 25px rgba(0,0,0,.08);display:flex;align-items:center;gap:16px;text-decoration:none;color:#222}
+.card:hover{transform:translateY(-2px)}
+.icon{width:65px;height:65px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0;color:#fff}
+.green .icon{background:#198754}
+.blue .icon{background:#0d6efd}
+.card h2{margin:0;font-size:21px}
+.card p{margin:6px 0 0;color:#666;font-size:14px;line-height:1.6}
+.badge{display:inline-block;background:#198754;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px;margin-top:8px}
+.badge-blue{background:#0d6efd}
+.note{background:#fffbe6;border:1px solid #ffe58f;border-radius:14px;padding:14px 16px;text-align:center;font-size:13px;color:#555;line-height:1.7}
+.footer{text-align:center;color:#999;font-size:12px;padding:10px}
+</style></head>
+<body>
+<div class="top"><h1>🎓 دليل المدارس الخاصة بالقاهرة</h1><div style="text-align:center; font-size:14px; letter-spacing:3px; color:#FFE27A; font-weight:bold; margin-top:4px;">CAIRO PRIVATE SCHOOLS GUIDE</div><p>قارن، قيّم، واختار الأفضل لابنك</p></div>
+<div class="wrap">
+<a class="card green" href="/enter-parent"><div class="icon">👨‍👩‍👧</div><div><h2>دخول ولي الأمر</h2><p>تصفح المدارس، شوف التقييمات والآراء الحقيقية من أولياء أمور زيك</p><span class="badge">بدون باسوورد - دخول فوري</span></div><div style="font-size:24px">‹</div></a>
+<a class="card blue" href="/login"><div class="icon">🔐</div><div><h2>دخول الإدارة</h2><p>للمسؤولين فقط - إدارة المدارس ومراجعة التقييمات</p><span class="badge badge-blue">بالاسم والباسوورد</span></div><div style="font-size:24px">‹</div></a>
+<div class="note">🔒 <b>خصوصيتك مهمة:</b> بيانات ولي الأمر سرية ولا يتم مشاركتها مع المدرسة أو أي جهة أخرى</div>
+</div>
+<footer style="background:#1a2a4a; color:white; text-align:center; padding:20px 15px; margin-top:30px; border-top:4px solid #f5a623;">
+<p style="margin:0; font-size:17px; font-weight:bold;">دليل المدارس الخاصة بالقاهرة</p>
+<p style="margin:8px 0 0; font-size:14px; color:#ddd;">تم إعداد هذا الموقع بواسطة قسم نظم المعلومات بإدارة التعليم الخاص<br>بمديرية التربية والتعليم بالقاهرة</p>
+<p style="margin:10px 0 0; font-size:13px; color:#aaa;">جميع الحقوق محفوظة © 2026 - مديرية التربية والتعليم بالقاهرة</p>
+</footer>
+
+<!-- زر اللغة -->
+<button id="langToggleBtn" onclick="toggleLang()" style="position:fixed; top:12px; right:12px; z-index:9999; background:#1a2a4a; color:white; border:2px solid #f5a623; padding:8px 16px; border-radius:20px; font-weight:bold; font-size:14px; cursor:pointer;">EN | عربي</button>
+<script>
+const dictAR_EN = {
+"دليل المدارس الخاصة بالقاهرة": "Cairo Private Schools Guide",
+"قارن، قيم، واختار الأفضل لابنك": "Compare, Rate, and Choose the Best for Your Child",
+"تحت إشراف مديرية التربية والتعليم بالقاهرة": "Under the Supervision of Cairo Directorate of Education",
+"اختر طريقة الدخول": "Choose Login Method",
+"دخول ولي الأمر": "Parent Login",
+"تصفح المدارس وشوف التقييمات والآراء الحقيقية": "Browse Schools & View Real Ratings and Reviews",
+"دخول فوري - بدون باسورد": "Instant Login - No Password",
+"دخول الإدارة": "Admin Login",
+"للمسؤولين فقط - إدارة المدارس ومراجعة التقييمات": "For Officials Only - Manage Schools & Review Ratings",
+"بالاسم والباسورد": "With Username & Password"
+};
+const dictEN_AR = {};
+for(let k in dictAR_EN){ dictEN_AR[dictAR_EN[k]] = k; }
+
+function applyLang(lang){
+  const map = lang === 'en' ? dictAR_EN : dictEN_AR;
+  document.querySelectorAll('body *').forEach(el=>{
+    if(el.children.length===0){
+      let txt = el.textContent.trim();
+      if(map[txt]){
+        el.textContent = map[txt];
+      }
+    }
+  });
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
+const btn = document.getElementById('langToggleBtn');
+if(btn) btn.textContent = lang === 'en' ? 'عربي | EN' : 'EN | عربي';  localStorage.setItem('site_lang', lang);
+}
+function toggleLang(){
+  let cur = localStorage.getItem('site_lang') || 'ar';
+  applyLang(cur === 'ar' ? 'en' : 'ar');
+}
+// شغل اللغة المحفوظة اول ما الصفحة تفتح
+if(localStorage.getItem('site_lang') === 'en'){
+  setTimeout(()=>applyLang('en'), 300);
+}
+</script>
+
+</body></html>
